@@ -1,0 +1,23 @@
+# dependencies
+node_modules/
+
+# build output
+app/.output/
+app/.nitro/
+app/.wrangler/
+app/.tanstack/
+app/dist/
+app/.lovable/
+
+# generated / regenerable
+work/harvest/
+work/reels_src/
+work/__pycache__/
+*.log
+
+# local env
+.env
+.env.local
+.env.*.local
+
+.DS_Store

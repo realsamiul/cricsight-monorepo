@@ -1,0 +1,37 @@
+[
+ {
+  "file": "/intro/frame-0.jpg",
+  "caption": "Timber",
+  "author": "Yogendra Singh",
+  "link": "https://unsplash.com/photos/cricket-batsman-hitting-ball-on-field-dE3exzmYlKc",
+  "id": "dE3exzmYlKc"
+ },
+ {
+  "file": "/intro/frame-1.jpg",
+  "caption": "Pace like fire",
+  "author": "Mudassir Ali",
+  "link": "https://unsplash.com/photos/people-playing-cricket-in-a-field-during-daytime-q_4Z54xyUFI",
+  "id": "q_4Z54xyUFI"
+ },
+ {
+  "file": "/intro/frame-2.jpg",
+  "caption": "Ducked",
+  "author": "Yogendra Singh",
+  "link": "https://unsplash.com/photos/a-man-in-a-white-uniform-playing-a-game-of-cricket-WJUjQcx0sRM",
+  "id": "WJUjQcx0sRM"
+ },
+ {
+  "file": "/intro/frame-3.jpg",
+  "caption": "Chin music",
+  "author": "Jonathan Borba",
+  "link": "https://unsplash.com/photos/a-batsman-plays-a-shot-during-a-cricket-match-N-2sSuPArE8",
+  "id": "N-2sSuPArE8"
+ },
+ {
+  "file": "/intro/frame-4.jpg",
+  "caption": "Front row seat",
+  "author": "Zoshua Colah",
+  "link": "https://unsplash.com/photos/cricket-match-in-progress-on-a-sunny-day-at-stadium-fEmEtW5yEsg",
+  "id": "fEmEtW5yEsg"
+ }
+]

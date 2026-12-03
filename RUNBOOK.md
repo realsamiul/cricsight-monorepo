@@ -33,6 +33,10 @@ tail -3 work/harvest/harvest.log
 "Live feed unavailable", and every historical route keeps working from local
 JSON. Update `/api/live` only if you want to remove the failing calls entirely.
 
+**The archive harvest is already complete.** 5,051 fixtures are on disk. The
+only remaining work that needs the token is optional (squads, player careers).
+See [HARVEST.md](./HARVEST.md).
+
 ---
 
 ## Rebuilding the data from scratch

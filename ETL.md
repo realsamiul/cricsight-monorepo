@@ -234,4 +234,7 @@ SPORTMONKS_TOKEN="$SPORTMONKS_TOKEN" python3 harvest_sportmonks.py 3000
 - Output goes to `work/harvest/` — **not** into the app, because it is too large
   for the current bundle-based architecture
 
-Current state: ~5,051 fixtures indexed, growing.
+Current state: **complete** — 5,051 fixtures, 2027-11-21 back to 2003-02-09.
+A second pass (`harvest_balls.py`) adds deliveries for the 1,519 fixtures since
+2024. See [HARVEST.md](./HARVEST.md), including the include-list mistake that
+made the first pass ball-free.

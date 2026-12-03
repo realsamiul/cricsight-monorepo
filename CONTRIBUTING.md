@@ -60,7 +60,14 @@ Otherwise every mp4 and jpg returns 500 from the Node function.
 The page transition briefly did this and it is unsafe under concurrent
 rendering. Derive values during render; commit them in an effect.
 
-### 7. Don't run several video decoders at once
+### 7. Check the Sportmonks include list before a long harvest
+
+`include=` determines everything. The first harvest omitted `balls` and captured
+5,051 fixtures with **zero deliveries** — a fixed cost of hours at the rate limit.
+Deliveries also make a fixture ~393 KB instead of 24 KB, so scope by date rather
+than fetching everything.
+
+### 8. Don't run several video decoders at once
 
 The reels feed uses an `IntersectionObserver` so exactly one card plays. Adding
 a second simultaneously-playing video will tank the frame rate on mid-range

@@ -58,6 +58,7 @@ Without it, every historical route works; the live strip simply does not appear.
 | [DEPLOYMENT.md](./DEPLOYMENT.md) | How deploys work, env vars, rollback |
 | [CONTRIBUTING.md](./CONTRIBUTING.md) | Conventions, and the traps in this codebase |
 | [RUNBOOK.md](./RUNBOOK.md) | Operational tasks: the key expiry, rebuilds, recovery |
+| [HARVEST.md](./HARVEST.md) | What the Sportmonks trial captured, and why the app can't load it |
 
 ## Repository layout
 
@@ -81,7 +82,9 @@ work/                 the data pipeline (not deployed)
 ## Known limitations
 
 - **No live data without a Sportmonks key.** Historical data is fully offline.
-- **The harvest is incomplete.** ~5,000 Sportmonks fixtures are indexed, not all fetched.
+- **The harvest is complete but unused.** 5,051 Sportmonks fixtures (255 MB) sit in
+  `work/harvest/`. The app cannot load them until the data layer becomes a
+  database — see [HARVEST.md](./HARVEST.md).
 - **Wagon wheels are impossible.** Cricsheet records runs, not shot direction.
 - **Only 6 video clips.** Wikimedia Commons' cricket footage is thin.
 - **All fixture data ships in the JS bundle.** This caps the archive at roughly

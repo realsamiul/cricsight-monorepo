@@ -115,8 +115,15 @@ list of rules.
 
 **This architecture does not scale past a few hundred matches.** `fixtures.json`
 is a static import, so it is compiled into the server bundle. At 240 matches that
-is ~3 MB. The full Sportmonks harvest is 5,051 fixtures at ~24 KB each — about
-120 MB, and far more once full scorecards are included.
+is ~3 MB and the SSR chunk 4.3 MB.
+
+We already hold more than we can load. See [HARVEST.md](./HARVEST.md):
+
+| Dataset | Size | Loadable today? |
+|---|---|---|
+| 5,051 Sportmonks scorecards | ~120 MB | ❌ |
+| 1,519 recent fixtures **with deliveries** | ~0.57 GB | ❌ |
+| Current `fixtures.json` | 3 MB (240 matches) | ✅ |
 
 To go past that, the data layer must become a real database:
 

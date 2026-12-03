@@ -19,6 +19,21 @@ Two data sources, deliberately kept separate:
 Cricsheet is compiled into JSON snapshots at build time. Sportmonks is proxied
 server-side at request time. They do not share an ID system and are not merged.
 
+## Current state
+
+| | |
+|---|---|
+| Cricsheet matches parsed | **7,657** |
+| Fixtures shipped in the app | 240 (with full scorecards) |
+| Players / teams / venues shipped | 260 / 146 / 296 |
+| Sportmonks scorecards harvested | **5,051** (255 MB) |
+| Fixtures with ball-by-ball | **1,519** — 390,338 deliveries (666 MB) |
+| Harvest date range | 2003-02-09 → 2027-11-21 |
+| **Harvested but unreadable** | **~900 MB** |
+
+The last row is the most important thing in this file. See
+[The 900 MB problem](#the-900-mb-problem).
+
 ## Quick start
 
 ```bash
@@ -75,21 +90,48 @@ work/                 the data pipeline (not deployed)
   etl.py              Cricsheet -> fixtures.json + player aggregate
   build_*.py          downstream snapshots
   build_all.sh        runs everything in the correct order
-  harvest_sportmonks.py  Sportmonks archive harvester
-  deploy_*.py         deployment scripts
+  harvest_sportmonks.py    Sportmonks scorecard harvester (complete)
+  harvest_balls.py         ball-by-ball top-up pass (complete)
+  deploy_*.py              deployment scripts
 ```
+
+## The 900 MB problem
+
+The Sportmonks enterprise trial was harvested to completion before it expired.
+All of it is on disk. **None of it can be served.**
+
+| Dataset | Size | Loadable today? |
+|---|---|---|
+| 5,051 Sportmonks scorecards | 255 MB | ❌ |
+| 1,519 fixtures with 390,338 deliveries | 666 MB | ❌ |
+| `app/src/data/fixtures.json` (240 matches) | 3 MB | ✅ |
+
+By league:
+
+```
+T20I   1,087 scorecards /  457 with deliveries
+IPL      926 / 222      BBL  662 / 156      ODI  567 / 211
+BPL      390 / 126      PSL  364 / 112      T20 WC 378 / 110
+ODI WC   356 /  57      Test  98 /  24      Ashes   65 /  10
+```
+
+The cause is architectural, not a missing feature. `fixtures.json` is a static
+import, so it compiles into the server bundle; at 240 matches that is already
+3 MB and the SSR chunk 4.3 MB. Loading 900 MB that way is not possible.
+
+Fixing it means moving the data layer to a database — see
+[ARCHITECTURE.md § Scaling limits](./ARCHITECTURE.md#scaling-limits) for the
+migration path, and [HARVEST.md](./HARVEST.md) for what is in the archive.
 
 ## Known limitations
 
 - **No live data without a Sportmonks key.** Historical data is fully offline.
-- **The harvest is complete but unused.** 5,051 Sportmonks scorecards (255 MB) plus
-  390,338 deliveries across 1,519 fixtures (666 MB) sit in `work/harvest/`. The app
-  cannot load them until the data layer becomes a database — see
-  [HARVEST.md](./HARVEST.md).
+  The key expires ~2026-12-16; after that the archive is frozen at what we have.
 - **Wagon wheels are impossible.** Cricsheet records runs, not shot direction.
 - **Only 6 video clips.** Wikimedia Commons' cricket footage is thin.
-- **All fixture data ships in the JS bundle.** This caps the archive at roughly
-  a few hundred matches. See ARCHITECTURE.md § Scaling limits.
+- **`/officials` is still static.** It does not read from the archive yet.
+- **Career totals are archive-derived**, not official. They cover the Cricsheet
+  era only; see [DATA.md](./DATA.md#a-note-on-derived-statistics).
 
 ## Licence
 

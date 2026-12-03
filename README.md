@@ -82,9 +82,10 @@ work/                 the data pipeline (not deployed)
 ## Known limitations
 
 - **No live data without a Sportmonks key.** Historical data is fully offline.
-- **The harvest is complete but unused.** 5,051 Sportmonks fixtures (255 MB) sit in
-  `work/harvest/`. The app cannot load them until the data layer becomes a
-  database — see [HARVEST.md](./HARVEST.md).
+- **The harvest is complete but unused.** 5,051 Sportmonks scorecards (255 MB) plus
+  390,338 deliveries across 1,519 fixtures (666 MB) sit in `work/harvest/`. The app
+  cannot load them until the data layer becomes a database — see
+  [HARVEST.md](./HARVEST.md).
 - **Wagon wheels are impossible.** Cricsheet records runs, not shot direction.
 - **Only 6 video clips.** Wikimedia Commons' cricket footage is thin.
 - **All fixture data ships in the JS bundle.** This caps the archive at roughly

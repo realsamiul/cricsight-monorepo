@@ -121,9 +121,11 @@ We already hold more than we can load. See [HARVEST.md](./HARVEST.md):
 
 | Dataset | Size | Loadable today? |
 |---|---|---|
-| 5,051 Sportmonks scorecards | ~120 MB | ❌ |
-| 1,519 recent fixtures **with deliveries** | ~0.57 GB | ❌ |
+| 5,051 Sportmonks scorecards | ~255 MB | ❌ |
+| 1,519 fixtures with 390,338 deliveries | ~666 MB | ❌ |
 | Current `fixtures.json` | 3 MB (240 matches) | ✅ |
+
+That is roughly **900 MB of harvested data the application cannot read.**
 
 To go past that, the data layer must become a real database:
 
